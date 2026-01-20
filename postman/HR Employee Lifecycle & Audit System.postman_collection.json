@@ -1,0 +1,228 @@
+{
+  "info": {
+    "_postman_id": "bc323030-fcd4-400d-a176-55e5f8d022e9",
+    "name": "HR Employee Lifecycle & Audit System",
+    "description": "Postman collection for testing HR Employee Lifecycle APIs",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "51662738",
+    "_collection_link": "https://go.postman.co/collection/51662738-bc323030-fcd4-400d-a176-55e5f8d022e9?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Get All Employees",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/employees?page=2&limit=50&status=ACTIVE",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "employees"
+          ],
+          "query": [
+            {
+              "key": "page",
+              "value": "2"
+            },
+            {
+              "key": "limit",
+              "value": "50"
+            },
+            {
+              "key": "status",
+              "value": "ACTIVE"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get Employees (Filter by Status)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/employees?status=ACTIVE",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "employees"
+          ],
+          "query": [
+            {
+              "key": "status",
+              "value": "ACTIVE"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get Employees (Filter by Department)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/employees?department=HR",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "employees"
+          ],
+          "query": [
+            {
+              "key": "department",
+              "value": "HR"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get Single Employee",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/employees/{{employee_id}}",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "employees",
+            "{{employee_id}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get Employee Lifecycle History",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/employees/{{employee_id}}/lifecycle",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "employees",
+            "{{employee_id}}",
+            "lifecycle"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Add Lifecycle Event - PROMOTED",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"event_type\": \"PROMOTED\",\n  \"event_date\": \"2025-01-10\",\n  \"remarks\": \"Promoted to Senior Engineer\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/employees/{{employee_id}}/lifecycle",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "employees",
+            "{{employee_id}}",
+            "lifecycle"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Add Lifecycle Event - TRANSFERRED",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"event_type\": \"TRANSFERRED\",\n  \"event_date\": \"2025-02-01\",\n  \"remarks\": \"Transferred to Product Department\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/employees/{{employee_id}}/lifecycle",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "employees",
+            "{{employee_id}}",
+            "lifecycle"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Add Lifecycle Event - EXITED (Sets INACTIVE)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"event_type\": \"EXITED\",\n  \"event_date\": \"2025-03-01\",\n  \"remarks\": \"Employee resigned\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/employees/{{employee_id}}/lifecycle",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "employees",
+            "{{employee_id}}",
+            "lifecycle"
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:5000"
+    },
+    {
+      "key": "employee_id",
+      "value": "1"
+    }
+  ]
+}
